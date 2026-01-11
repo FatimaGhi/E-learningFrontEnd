@@ -1,0 +1,24 @@
+<section id="instructors" class="instructors-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="text-primary fw-semibold mb-2">TEAM MEMBERS</p>
+      <h2 class="display-5 fw-bold">Our Expert Instructors</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" *ngFor="let instructor of instructors">
+        <div class="instructor-card text-center">
+          <div class="instructor-image-container mb-3 position-relative d-inline-block">
+            <img [src]="instructor.image" [alt]="instructor.name" 
+                 class="rounded-circle shadow" width="180" height="180">
+            <div class="instructor-rating badge bg-white shadow-sm position-absolute">
+              <span class="text-warning">⭐</span> {{ instructor.rating }}
+            </div>
+          </div>
+          <h5 class="fw-bold mb-1">{{ instructor.name }}</h5>
+          <p class="text-primary fw-semibold mb-1">{{ instructor.role }}</p>
+          <small class="text-muted">{{ instructor.students }} students</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

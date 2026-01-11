@@ -1,0 +1,28 @@
+<section class="testimonials-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="text-primary fw-semibold mb-2">TESTIMONIALS</p>
+      <h2 class="display-5 fw-bold">What Our Students Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6" *ngFor="let testimonial of testimonials">
+        <div class="testimonial-card card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="stars mb-3">
+              <span *ngFor="let star of [1,2,3,4,5]" class="text-warning">⭐</span>
+            </div>
+            <p class="card-text fst-italic">"{{ testimonial.text }}"</p>
+            <div class="d-flex align-items-center mt-4">
+              <img [src]="testimonial.image" [alt]="testimonial.name" 
+                   class="rounded-circle me-3" width="60" height="60">
+              <div>
+                <h6 class="fw-bold mb-0">{{ testimonial.name }}</h6>
+                <small class="text-muted">{{ testimonial.role }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
