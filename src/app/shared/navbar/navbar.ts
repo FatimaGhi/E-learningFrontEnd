@@ -1,28 +1,27 @@
 import { Component,EventEmitter, Output } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
   imports: [],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
 
+   constructor(private router: Router) {}
    mobileMenuOpen = false;
-
-  @Output() login = new EventEmitter<void>();
-  @Output() signup = new EventEmitter<void>();
-
-  toggleMobileMenu(): void {
+   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
   onLogin(): void {
-    this.login.emit();
+    this.router.navigate(['/login']);
   }
 
   onSignup(): void {
-    this.signup.emit();
+    this.router.navigate(['/signup']);
   }
 
 }

@@ -1,0 +1,69 @@
+/* Instructors Section */
+.instructors-section {
+  padding: 5rem 0;
+}
+
+.instructor-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  transition: all 0.3s;
+}
+
+.instructor-card:hover {
+  transform: translateY(-5px);
+}
+
+.instructor-image-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.instructor-image-container img {
+  object-fit: cover;
+  transition: transform 0.3s;
+  border: 5px solid white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.instructor-card:hover .instructor-image-container img {
+  transform: scale(1.05);
+}
+
+.instructor-rating {
+  bottom: 0;
+  right: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.instructor-rating .text-warning {
+  margin-right: 0.25rem;
+}
+
+.instructor-card h5 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.instructor-card .text-primary {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.instructor-card small {
+  font-size: 0.75rem;
+}
+
+/* Responsive Instructors */
+@media (max-width: 768px) {
+  .instructors-section {
+    padding: 3rem 0;
+  }
+  
+  .instructor-card {
+    margin-bottom: 2rem;
+  }
+}

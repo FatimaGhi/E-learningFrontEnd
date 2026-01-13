@@ -1,0 +1,115 @@
+
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
+import { Auth, LoginRequest } from '../../../core/services/auth';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  templateUrl: './login.html',
+  styleUrl: './login.css',
+})
+export class Login  implements OnInit {
+ 
+   loginForm: FormGroup;
+  loading = false;
+  errorMessage = '';
+  successMessage = '';
+  showPassword = false;
+  returnUrl = '/dashboard';
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: Auth,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      rememberMe: [false]
+    });
+  }
+
+  ngOnInit(): void {
+    // Get return URL from route parameters or default to dashboard
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+    
+    // Check if user just registered
+    if (this.route.snapshot.queryParams['registered'] === 'true') {
+      this.successMessage = 'Account created successfully! Please sign in.';
+    }
+
+    // Redirect if already logged in
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate([this.returnUrl]);
+    }
+  }
+
+  get email() {
+    return this.loginForm.get('email');
+  }
+
+  get password() {
+    return this.loginForm.get('password');
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  onSubmit(): void {
+    if (this.loginForm.invalid) {
+      Object.keys(this.loginForm.controls).forEach(key => {
+        this.loginForm.get(key)?.markAsTouched();
+      });
+      return;
+    }
+
+    this.loading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    const loginRequest: LoginRequest = {
+      email: this.loginForm.value.email.trim().toLowerCase(),
+      password: this.loginForm.value.password
+    };
+
+    this.authService.login(loginRequest).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          console.log('Login successful:', response.data.user);
+          
+          // Show success message briefly
+          this.successMessage = 'Login successful! Redirecting...';
+          
+          // Redirect after a short delay
+          setTimeout(() => {
+            this.router.navigate([this.returnUrl]);
+          }, 500);
+        }
+      },
+      error: (error) => {
+        this.loading = false;
+        this.errorMessage = error.message || 'Login failed. Please check your credentials.';
+        
+        // Clear password field on error
+        this.loginForm.patchValue({ password: '' });
+        
+        console.error('Login error:', error);
+      },
+      complete: () => {
+        this.loading = false;
+      }
+    });
+  }
+
+  onForgotPassword(): void {
+    // Navigate to forgot password page (you'll need to create this)
+    this.router.navigate(['/forgot-password']);
+  }
+
+}

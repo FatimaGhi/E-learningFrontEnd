@@ -1,0 +1,111 @@
+/* Footer */
+.footer {
+  background-color: #111827;
+  color: white;
+  padding: 4rem 0 2rem 0;
+}
+
+.footer .brand-icon {
+  font-size: 2rem;
+  margin-right: 0.5rem;
+  color: white;
+}
+
+.footer .h4 {
+  font-weight: 700;
+  color: white;
+}
+
+.footer p {
+  color: #e5e7eb;
+  line-height: 1.6;
+  margin-top: 1rem;
+  opacity: 0.9;
+}
+
+.footer h6 {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: white;
+  font-weight: 700;
+}
+
+.footer ul {
+  padding: 0;
+  margin: 0;
+}
+
+.footer li {
+  margin-bottom: 0.75rem;
+  list-style: none;
+}
+
+.footer a {
+  color: #e5e7eb !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.footer a.hover-primary:hover {
+  color: #4f46e5 !important;
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+/* Contact Section */
+.footer .text-white li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.9;
+}
+
+.footer .text-white li span:first-child {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* Divider */
+.footer hr {
+  border-color: rgba(255, 255, 255, 0.2);
+  margin: 2rem 0;
+  opacity: 0.5;
+}
+
+/* Copyright */
+.footer .text-center p {
+  color: #e5e7eb;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+  .footer {
+    padding: 3rem 0 1.5rem 0;
+    text-align: center;
+  }
+  
+  .footer > .container > .row > div {
+    margin-bottom: 2.5rem;
+  }
+  
+  .footer h6 {
+    margin-bottom: 1.2rem;
+  }
+  
+  .footer ul {
+    display: inline-block;
+    text-align: center;
+  }
+  
+  .footer li {
+    text-align: center;
+  }
+  
+  .footer .d-flex {
+    justify-content: center;
+  }
+}
